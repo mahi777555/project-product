@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Digital Paper | VIT-AP University</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app-screen" class="screen">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="index.html" class="topbar-logo">VIT-AP</a>
+            <nav class="topbar-nav">
+                <a href="index.html" class="topbar-link" data-page="index.html">Home</a>
+                <a href="about.html" class="topbar-link" data-page="about.html">About</a>
+                <a href="courses.html" class="topbar-link" data-page="courses.html">Academics</a>
+                <a href="news.html" class="topbar-link" data-page="news.html">News</a>
+                <a href="digital-paper.html" class="topbar-link active" data-page="digital-paper.html">Digital Paper</a>
+                <a href="calculator.html" class="topbar-link" data-page="calculator.html">Tools</a>
+                <a href="assistant.html" class="topbar-link" data-page="assistant.html">Assistant</a>
+            </nav>
+            <div class="topbar-right">
+                <a href="profile.html" class="btn-topbar-sm">My Profile</a>
+                <div class="logout-btn" onclick="handleLogout()">Sign Out</div>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-hero-sm">
+        <div class="hero-content">
+            <h1 class="hero-headline">Digital <em>Campus Paper</em></h1>
+        </div>
+    </section>
+
+    <section class="section section-sand">
+        <div class="container">
+            <div class="np-viewer-area">
+                <div class="np-controls">
+                    <button class="np-btn" id="npBtnSingle" data-mode="single">📄 Single</button>
+                    <button class="np-btn" id="npBtnDouble" data-mode="double">📖 2 Pages</button>
+                    <button class="np-btn" id="npBtnGrid" data-mode="grid">🗂️ All Pages</button>
+                    <span class="np-sep"></span>
+                    <button class="np-btn" id="npBtnPrev" disabled>← Prev</button>
+                    <span id="npIndicator" class="np-indicator">Page 1</span>
+                    <button class="np-btn" id="npBtnNext" disabled>Next →</button>
+                </div>
+
+                <div class="np-container" id="npContainer">
+                    <!-- all pages: exactly 10 well-structured articles -->
+                    <div class="np-page">
+                        <div class="np-masthead"><h3>The VIT-AP Chronicle</h3><p>Vol. 10 · No. 1</p></div>
+                        <img src="https://picsum.photos/seed/vit1/500/200" class="np-img" alt="campus news">
+                        <h4 class="np-title">Grand Inauguration of New Research Block</h4>
+                        <div class="np-body"><p>The Vice Chancellor inaugurated the new state-of-the-art Research Block yesterday, marking a significant milestone in the university's pursuit of academic excellence. The facility houses advanced laboratories for AI, biotechnology, and materials science research, with an investment of over 50 crore rupees.</p></div>
+                        <div class="np-num">Page 1</div>
+                    </div>
+                    <div class="np-page">
+                        <div class="np-masthead"><h3>Sports Edition</h3><p>Champions League</p></div>
+                        <img src="https://picsum.photos/seed/vit2/500/200" class="np-img" alt="football win">
+                        <h4 class="np-title">Inter-University Football Win</h4>
+                        <div class="np-body"><p>VIT-AP secured a thrilling victory in the finals against a tough opponent. The match went to penalties after a 2-2 draw in regular time. Captain Arjun Singh was named Player of the Tournament for his outstanding performance throughout the competition.</p></div>
+                        <div class="np-num">Page 2</div>
+                    </div>
+                    <div class="np-page">
+                        <div class="np-masthead"><h3>Clubs & Fests</h3><p>Riviera 2025</p></div>
+                        <h4 class="np-title">Riviera Updates: Cosmic Theme Revealed</h4>
+                        <div class="np-body"><p>Preparations for the annual cultural fest are in full swing. This year's theme is "Cosmos" and over 30 events have been planned across music, dance, drama, and literary arts. Registrations open next week for all colleges in Andhra Pradesh and neighboring states.</p></div>
+                        <div class="np-num">Page 3</div>
+                    </div>
+                    <div class="np-page">
+                        <div class="np-masthead"><h3>Alumni Corner</h3><p>Global Achievers</p></div>
+                        <img src="https://picsum.photos/seed/vit4/500/200" class="np-img" alt="alumni success">
+                        <h4 class="np-title">Success Stories from Batch 2020</h4>
+                        <div class="np-body"><p>Three alumni who joined Google, Microsoft, and Amazon recount their journeys from VIT-AP classrooms to global tech corridors. They credit the FFCS system and hands-on lab culture for building their strong foundations in engineering.</p></div>
+                        <div class="np-num">Page 4</div>
+                    </div>
+                    <div class="np-page">
+                        <div class="np-masthead"><h3>Admissions</h3><p>Open Day 2024</p></div>
+                        <img src="https://picsum.photos/seed/vit5/500/200" class="np-img" alt="open day">
+                        <h4 class="np-title">Open Day 2024 – Record Participation</h4>
+                        <div class="np-body"><p>The campus welcomed over 3,000 prospective students and parents for an immersive Open Day experience. Lab tours, faculty interactions, and student panel discussions were held throughout the day, showcasing the university's world-class infrastructure.</p></div>
+                        <div class="np-num">Page 5</div>
+                    </div>
+                    <div class="np-page">
+                        <div class="np-masthead"><h3>Research</h3><p>Quantum Leap</p></div>
+                        <h4 class="np-title">Breakthrough in Quantum Error Correction</h4>
+                        <div class="np-body"><p>PhD scholars from the CSE department published a groundbreaking paper on quantum error correction in a leading international journal. The research was conducted in collaboration with IIT Madras and funded by DST-SERB.</p></div>
+                        <div class="np-num">Page 6</div>
+                    </div>
+                    <div class="np-page">
+                        <div class="np-masthead"><h3>Student Life</h3><p>Sustainability</p></div>
+                        <img src="https://picsum.photos/seed/vit7/500/200" class="np-img" alt="green campus">
+                        <h4 class="np-title">Hostel D Wins Green Campus Award</h4>
+                        <div class="np-body"><p>Hostel D won the "Best Green Campus" award for their sustainable practices including rainwater harvesting, solar panel installations, a community garden, and a zero-waste cafeteria initiative maintained by 200 resident students.</p></div>
+                        <div class="np-num">Page 7</div>
+                    </div>
+                    <div class="np-page">
+                        <div class="np-masthead"><h3>Workshops</h3><p>Innovation Hub</p></div>
+                        <h4 class="np-title">Upcoming 24-Hour Hackathon – Prizes worth 5 Lakhs</h4>
+                        <div class="np-body"><p>A 24-hour Hackathon is scheduled for next weekend with prizes worth 5 lakhs. Themes include healthcare technology, education technology, and sustainable development. Open to all branches with team size of 2-4 members.</p></div>
+                        <div class="np-num">Page 8</div>
+                    </div>
+                    <div class="np-page">
+                        <div class="np-masthead"><h3>Wellness</h3><p>Mind & Body</p></div>
+                        <img src="https://picsum.photos/seed/vit9/500/200" class="np-img" alt="yoga week">
+                        <h4 class="np-title">Yoga and Mindfulness Week</h4>
+                        <div class="np-body"><p>The Physical Education department is organizing a week-long Yoga and mindfulness program starting Monday. Sessions will be held every morning at 6 AM near the central fountain area, led by certified yoga instructor Dr. Priya Sharma.</p></div>
+                        <div class="np-num">Page 9</div>
+                    </div>
+                    <div class="np-page">
+                        <div class="np-masthead"><h3>Events Calendar</h3><p>January-February</p></div>
+                        <h4 class="np-title">Important Dates & Deadlines</h4>
+                        <div class="np-body"><p><strong>Jan 15:</strong> Mid-Sem Exams begin.<br><strong>Jan 20:</strong> Guest Lecture by Dr. Sharma on Blockchain.<br><strong>Jan 25:</strong> Republic Day Celebrations.<br><strong>Feb 1:</strong> Last date for course withdrawal.<br><strong>Feb 10:</strong> Hackathon 2025 begins.<br><strong>Feb 14:</strong> Valentine's Day Cultural Night.</p></div>
+                        <div class="np-num">Page 10</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col"><h4 class="footer-logo">VIT-AP</h4><p>Inavolu, Beside Secretariat, Amaravati, Andhra Pradesh - 522237</p></div>
+                <div class="footer-col"><h5>Quick Links</h5><a href="index.html">Home</a><a href="about.html">About</a><a href="courses.html">Academics</a><a href="news.html">News</a></div>
+                <div class="footer-col"><h5>Student Tools</h5><a href="calculator.html">Calculator</a><a href="tax.html">Tax Calculator</a><a href="digital-paper.html">Digital Paper</a><a href="assistant.html">Assistant</a></div>
+                <div class="footer-col"><h5>Contact</h5><p>+91-863-2370999</p><p>info@vitap.ac.in</p></div>
+            </div>
+            <div class="footer-bottom"><p>2025 VIT-AP University. All rights reserved.</p></div>
+        </div>
+    </footer>
+</div>
+
+<script>
+    /* ============================
+       GLOBAL SESSION / API PLACEHOLDER (to match original context)
+    ============================ */
+    const API = '/api/auth';
+    async function apiCall(endpoint, options = {}) { /* dummy for logout/me calls to avoid errors */ 
+        try {
+            const response = await fetch(API + endpoint, { headers: { 'Content-Type': 'application/json' }, credentials: 'include', ...options });
+            if (!response.ok && response.status === 401) { clearSession(); window.location.href = 'index.html'; return null; }
+            const data = await response.json();
+            return data;
+        } catch(e) { console.warn(e); return null; }
+    }
+    function setSession(user) { sessionStorage.setItem('vitap_user', JSON.stringify(user)); }
+    function getSession() { try { return JSON.parse(sessionStorage.getItem('vitap_user')); } catch { return null; } }
+    function clearSession() { sessionStorage.removeItem('vitap_user'); }
+    async function handleLogout() {
+        try { await apiCall('/logout', { method: 'GET' }); } catch(e) {}
+        clearSession();
+        window.location.href = 'index.html';
+    }
+    async function checkAuth() {
+        const session = getSession();
+        if (session) return true;
+        try {
+            const data = await apiCall('/me');
+            if (data && data.data) { setSession(data.data); return true; }
+        } catch (e) {}
+        window.location.href = 'index.html';
+        return false;
+    }
+    function getCurrentPage() { return (window.location.pathname.split('/').pop()) || 'digital-paper.html'; }
+    function setActiveNav() { /* keep for consistency */ }
+
+    /* ============================
+       FIXED NEWSPAPER CORE (REPAIRED)
+    ============================ */
+    let npCurrentIndex = 0;
+    let npMode = 'single';   // 'single', 'double', 'grid'
+    let totalPages = 0;
+    let container = null;
+    let allPages = [];
+
+    function npRefreshElements() {
+        container = document.getElementById('npContainer');
+        if (!container) return false;
+        allPages = Array.from(container.querySelectorAll('.np-page'));
+        totalPages = allPages.length;
+        return true;
+    }
+
+    // Reset visibility based on current mode + index
+    function npRender() {
+        if (!npRefreshElements()) return;
+        if (totalPages === 0) return;
+
+        // first hide all pages by adding .hidden class, but grid mode will override later
+        allPages.forEach(page => page.classList.add('hidden'));
+
+        if (npMode === 'single') {
+            if (npCurrentIndex >= totalPages) npCurrentIndex = totalPages - 1;
+            if (npCurrentIndex < 0) npCurrentIndex = 0;
+            if (allPages[npCurrentIndex]) {
+                allPages[npCurrentIndex].classList.remove('hidden');
+                allPages[npCurrentIndex].classList.add('active');
+            }
+            const indicator = document.getElementById('npIndicator');
+            if (indicator) indicator.innerText = `Page ${npCurrentIndex + 1} of ${totalPages}`;
+        } 
+        else if (npMode === 'double') {
+            // double page: show two consecutive pages (start index)
+            let startIdx = npCurrentIndex;
+            if (startIdx >= totalPages) startIdx = totalPages - 2;
+            if (startIdx < 0) startIdx = 0;
+            // ensure we don't overflow
+            if (startIdx + 1 >= totalPages && totalPages === 1) startIdx = 0;
+            const pageA = allPages[startIdx];
+            if (pageA) {
+                pageA.classList.remove('hidden');
+                pageA.classList.add('active');
+            }
+            if (startIdx + 1 < totalPages) {
+                const pageB = allPages[startIdx + 1];
+                if (pageB) {
+                    pageB.classList.remove('hidden');
+                    pageB.classList.add('active');
+                }
+            }
+            // store corrected start index
+            npCurrentIndex = startIdx;
+            const indicator = document.getElementById('npIndicator');
+            if (indicator) {
+                const end = Math.min(startIdx + 2, totalPages);
+                indicator.innerText = `Pages ${startIdx + 1} – ${end}`;
+            }
+        }
+        else if (npMode === 'grid') {
+            // show all pages, remove hidden class completely
+            allPages.forEach(page => {
+                page.classList.remove('hidden');
+                page.classList.add('active');
+            });
+            const indicator = document.getElementById('npIndicator');
+            if (indicator) indicator.innerText = `All ${totalPages} Pages (grid)`;
+        }
+
+        // update prev/next buttons state
+        const prevBtn = document.getElementById('npBtnPrev');
+        const nextBtn = document.getElementById('npBtnNext');
+        if (prevBtn && nextBtn) {
+            if (npMode === 'grid') {
+                prevBtn.disabled = true;
+                nextBtn.disabled = true;
+            } else if (npMode === 'single') {
+                prevBtn.disabled = (npCurrentIndex <= 0);
+                nextBtn.disabled = (npCurrentIndex >= totalPages - 1);
+            } else { // double mode
+                const maxStart = Math.max(0, totalPages - 2);
+                prevBtn.disabled = (npCurrentIndex <= 0);
+                nextBtn.disabled = (npCurrentIndex >= maxStart);
+            }
+        }
+    }
+
+    function npSetMode(mode) {
+        npMode = mode;
+        // reset index appropriately for each mode
+        if (mode === 'grid') {
+            // grid shows everything, index irrelevant
+            npCurrentIndex = 0;
+        } else if (mode === 'double') {
+            // try to keep closest pair: if current index > total-2, clamp
+            if (totalPages > 0) {
+                let maxDoubleStart = Math.max(0, totalPages - 2);
+                if (npCurrentIndex > maxDoubleStart) npCurrentIndex = maxDoubleStart;
+                if (npCurrentIndex < 0) npCurrentIndex = 0;
+            }
+        } else { // single mode
+            if (npCurrentIndex >= totalPages) npCurrentIndex = totalPages - 1;
+            if (npCurrentIndex < 0) npCurrentIndex = 0;
+        }
+
+        // update container class for layout
+        if (container) {
+            container.className = 'np-container';
+            if (mode === 'single') container.classList.add('view-single');
+            else if (mode === 'double') container.classList.add('view-double');
+            else if (mode === 'grid') container.classList.add('view-grid');
+        }
+
+        // update active button styling
+        const btnSingle = document.getElementById('npBtnSingle');
+        const btnDouble = document.getElementById('npBtnDouble');
+        const btnGrid = document.getElementById('npBtnGrid');
+        if (btnSingle && btnDouble && btnGrid) {
+            btnSingle.classList.remove('active-mode');
+            btnDouble.classList.remove('active-mode');
+            btnGrid.classList.remove('active-mode');
+            if (mode === 'single') btnSingle.classList.add('active-mode');
+            else if (mode === 'double') btnDouble.classList.add('active-mode');
+            else if (mode === 'grid') btnGrid.classList.add('active-mode');
+        }
+
+        npRender();
+    }
+
+    function npChangePage(delta) {
+        if (npMode === 'grid') return;
+        if (totalPages === 0) return;
+        if (npMode === 'single') {
+            let newIdx = npCurrentIndex + delta;
+            if (newIdx >= 0 && newIdx < totalPages) {
+                npCurrentIndex = newIdx;
+                npRender();
+            }
+        } 
+        else if (npMode === 'double') {
+            let newStart = npCurrentIndex + (delta * 2);  // delta = -1 or +1 moves by 2 pages (one pair)
+            const maxStart = Math.max(0, totalPages - 2);
+            if (newStart >= 0 && newStart <= maxStart) {
+                npCurrentIndex = newStart;
+                npRender();
+            } else if (delta === -1 && newStart < 0 && npCurrentIndex > 0) {
+                // allow going to start
+                npCurrentIndex = 0;
+                npRender();
+            } else if (delta === 1 && newStart > maxStart && npCurrentIndex < maxStart) {
+                npCurrentIndex = maxStart;
+                npRender();
+            }
+        }
+    }
+
+    // initialization: also handle responsive default + button listeners
+    function npInit() {
+        if (!npRefreshElements()) return;
+        // set default mode: single, index 0, ensure all pages hidden except first
+        npMode = 'single';
+        npCurrentIndex = 0;
+        if (container) {
+            container.className = 'np-container view-single';
+        }
+        // force all pages hidden then show first page properly
+        allPages.forEach((p, idx) => {
+            p.classList.add('hidden');
+            if (idx === 0) p.classList.remove('hidden');
+        });
+        // ensure button styles
+        const btnSingle = document.getElementById('npBtnSingle');
+        const btnDouble = document.getElementById('npBtnDouble');
+        const btnGrid = document.getElementById('npBtnGrid');
+        if (btnSingle) btnSingle.classList.add('active-mode');
+        if (btnDouble) btnDouble.classList.remove('active-mode');
+        if (btnGrid) btnGrid.classList.remove('active-mode');
+        
+        // attach event listeners
+        if (btnSingle) btnSingle.onclick = () => npSetMode('single');
+        if (btnDouble) btnDouble.onclick = () => npSetMode('double');
+        if (btnGrid) btnGrid.onclick = () => npSetMode('grid');
+        
+        const prevBtn = document.getElementById('npBtnPrev');
+        const nextBtn = document.getElementById('npBtnNext');
+        if (prevBtn) prevBtn.onclick = () => npChangePage(-1);
+        if (nextBtn) nextBtn.onclick = () => npChangePage(1);
+        
+        const indicator = document.getElementById('npIndicator');
+        if (indicator) indicator.innerText = 'Page 1 of ' + totalPages;
+        
+        // update prev/next states after init
+        npRender();
+    }
+
+    // Ensure that when window loads, newspaper is fully functional
+    document.addEventListener('DOMContentLoaded', function() {
+        // also call global init but we have our specific newspaper fix
+        npInit();
+        // for any logout or profile simulation, keep original behavior optional
+        const page = getCurrentPage();
+        if (page !== 'digital-paper.html') {
+            // not needed, but keep safe
+        }
+        setActiveNav(); 
+    });
+</script>
+</body>
+</html>

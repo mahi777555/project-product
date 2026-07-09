@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | VIT-AP University</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cardinal: #8C1515;
+            --cardinal-dark: #6B1010;
+            --sandstone: #D2C295;
+            --sand-light: #F9F6EF;
+            --dark: #2E2D29;
+            --text-light: #646056;
+            --white: #FFFFFF;
+            --border: #D9D2C2;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--white);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            align-items: stretch;
+        }
+        .auth-wrapper { display: flex; width: 100%; }
+        .auth-left {
+            flex: 1;
+            background: var(--dark);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 64px;
+            position: relative;
+            overflow: hidden;
+        }
+        .auth-left::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80') center/cover;
+            opacity: 0.12;
+        }
+        .auth-left > * { position: relative; z-index: 2; }
+        .auth-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: var(--sandstone);
+            margin-bottom: 8px;
+        }
+        .auth-tagline {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 32px;
+        }
+        .auth-desc {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: rgba(255,255,255,0.8);
+            max-width: 440px;
+            margin-bottom: 48px;
+        }
+        .auth-stats { display: flex; gap: 40px; }
+        .auth-stat strong {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--sandstone);
+        }
+        .auth-stat span {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        .auth-right {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px;
+            background: var(--white);
+        }
+        .auth-card { width: 100%; max-width: 420px; }
+        .auth-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+        .auth-subtitle { color: var(--text-light); margin-bottom: 28px; font-size: 0.95rem; }
+        .auth-tabs {
+            display: flex;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 28px;
+        }
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            transition: 0.2s;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+        }
+        .auth-tab.active { color: var(--cardinal); border-bottom-color: var(--cardinal); }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        input, select {
+            width: 100%;
+            padding: 12px 14px;
+            background: var(--sand-light);
+            border: 1px solid var(--border);
+            color: var(--dark);
+            border-radius: 6px;
+            margin-bottom: 18px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--cardinal);
+            background: var(--white);
+        }
+        .btn-cardinal {
+            width: 100%;
+            background: var(--cardinal);
+            color: var(--white);
+            border: none;
+            padding: 14px 32px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 1rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 4px;
+        }
+        .btn-cardinal:hover { background: var(--cardinal-dark); }
+        .btn-cardinal:disabled { opacity: 0.6; cursor: not-allowed; }
+        .hidden { display: none !important; }
+        .auth-message {
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 6px;
+            display: none;
+            font-size: 0.9rem;
+            text-align: center;
+            border: 1px solid;
+        }
+        .hint {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            margin-top: -14px;
+            margin-bottom: 14px;
+        }
+        @media (max-width: 860px) {
+            .auth-left { display: none; }
+            .auth-right { padding: 40px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-wrapper">
+        <!-- Left Panel - Branding -->
+        <div class="auth-left">
+            <h1 class="auth-logo">VIT-AP</h1>
+            <p class="auth-tagline">University</p>
+            <p class="auth-desc">A world-class institution fostering innovation, research, and academic excellence in the heart of Amaravati.</p>
+            <div class="auth-stats">
+                <div class="auth-stat"><strong>200+</strong><span>Acre Campus</span></div>
+                <div class="auth-stat"><strong>50+</strong><span>Student Clubs</span></div>
+                <div class="auth-stat"><strong>12 LPA</strong><span>Avg Package</span></div>
+            </div>
+        </div>
+
+        <!-- Right Panel - Auth Forms (Email + Password only) -->
+        <div class="auth-right">
+            <div class="auth-card">
+                <h2 class="auth-title">Student Portal</h2>
+                <p class="auth-subtitle">Access your academic world</p>
+
+                <div class="auth-tabs">
+                    <div class="auth-tab active" id="tab-login" onclick="showAuthForm('login')">Sign In</div>
+                    <div class="auth-tab" id="tab-register" onclick="showAuthForm('register')">Register</div>
+                </div>
+
+                <div id="authMessage" class="auth-message"></div>
+
+                <!-- LOGIN FORM — only email + password -->
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="you@vitap.ac.in" required>
+                    <p class="hint">Use your VIT-AP email address</p>
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter password" required>
+                    <button type="submit" class="btn-cardinal" id="loginBtn">Sign In</button>
+                </form>
+
+                <!-- REGISTER FORM — full name, email, password, confirm, course (no registration number) -->
+                <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+                    <label>Full Name</label>
+                    <input type="text" id="regName" placeholder="John Doe" required>
+
+                    <label>Email Address</label>
+                    <input type="email" id="regEmail" placeholder="you@vitap.ac.in" required>
+                    <p class="hint">Must be a valid @vitap.ac.in email</p>
+
+                    <label>Password</label>
+                    <input type="password" id="regPassword" placeholder="Min 6 characters" required minlength="6">
+
+                    <label>Confirm Password</label>
+                    <input type="password" id="regConfirmPass" placeholder="Re-enter password" required>
+
+                    <label>Course</label>
+                    <select id="regCourse" required>
+                        <option value="">Select Course</option>
+                        <option value="B.Tech CSE">B.Tech CSE</option>
+                        <option value="B.Tech ECE">B.Tech ECE</option>
+                        <option value="B.Tech MECH">B.Tech MECH</option>
+                        <option value="BBA">BBA</option>
+                        <option value="MBA">MBA</option>
+                        <option value="M.Tech">M.Tech</option>
+                    </select>
+
+                    <button type="submit" class="btn-cardinal" id="registerBtn">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========================
+        // BACKEND API ENDPOINT
+        // ========================
+        const API_URL = 'http://localhost:5001/api/auth';
+
+        // Redirect if already logged in (token + user data present)
+        if (localStorage.getItem('vitap_token') && localStorage.getItem('vitap_current_user')) {
+            window.location.href = 'index.html';
+        }
+
+        // UI Helpers
+        function showAuthForm(type) {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const tabLogin = document.getElementById('tab-login');
+            const tabRegister = document.getElementById('tab-register');
+            const msgBox = document.getElementById('authMessage');
+
+            msgBox.style.display = 'none';
+
+            if (type === 'login') {
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                tabLogin.classList.add('active');
+                tabRegister.classList.remove('active');
+                // reset forms to avoid cross-field validation errors
+                loginForm.reset();
+            } else {
+                registerForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+                tabRegister.classList.add('active');
+                tabLogin.classList.remove('active');
+                registerForm.reset();
+            }
+        }
+
+        function showAuthMsg(text, isSuccess) {
+            const msgBox = document.getElementById('authMessage');
+            msgBox.textContent = text;
+            msgBox.style.display = 'block';
+            if (isSuccess) {
+                msgBox.style.background = '#d4edda';
+                msgBox.style.color = '#155724';
+                msgBox.style.borderColor = '#c3e6cb';
+            } else {
+                msgBox.style.background = '#f8d7da';
+                msgBox.style.color = '#721c24';
+                msgBox.style.borderColor = '#f5c6cb';
+                // Auto-hide error after 5 seconds
+                setTimeout(() => {
+                    if (msgBox.style.display === 'block') {
+                        msgBox.style.display = 'none';
+                    }
+                }, 5000);
+            }
+        }
+
+        // ========================
+        // LOGIN (email + password only)
+        // ========================
+        async function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const password = document.getElementById('loginPassword').value;
+
+            const loginBtn = document.getElementById('loginBtn');
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Signing In...';
+
+            try {
+                const response = await fetch(`${API_URL}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Store token and user data
+                    localStorage.setItem('vitap_token', data.token);
+                    localStorage.setItem('vitap_current_user', JSON.stringify(data.user));
+                    showAuthMsg('Login successful! Redirecting to dashboard...', true);
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1000);
+                } else {
+                    showAuthMsg(data.message || 'Invalid email or password.', false);
+                    loginBtn.disabled = false;
+                    loginBtn.textContent = 'Sign In';
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                showAuthMsg('Cannot connect to server. Make sure backend is running on port 5001.', false);
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Sign In';
+            }
+        }
+
+        // ========================
+        // REGISTER (no registration number stored in DB)
+        // ========================
+        async function handleRegister(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim().toLowerCase();
+            const password = document.getElementById('regPassword').value;
+            const confirmPass = document.getElementById('regConfirmPass').value;
+            const course = document.getElementById('regCourse').value;
+
+            // Validation
+            if (!fullName) {
+                showAuthMsg('Please enter your full name.', false);
+                return;
+            }
+            if (password !== confirmPass) {
+                showAuthMsg('Passwords do not match.', false);
+                return;
+            }
+            if (password.length < 6) {
+                showAuthMsg('Password must be at least 6 characters.', false);
+                return;
+            }
+            // Enforce VIT-AP email domain
+            if (!email.endsWith('@vitap.ac.in')) {
+                showAuthMsg('Please use a valid VIT-AP email address (@vitap.ac.in).', false);
+                return;
+            }
+            if (!course) {
+                showAuthMsg('Please select a course.', false);
+                return;
+            }
+
+            const registerBtn = document.getElementById('registerBtn');
+            registerBtn.disabled = true;
+            registerBtn.textContent = 'Creating Account...';
+
+            try {
+                // Send registration payload WITHOUT registration number field.
+                // The backend should expect: fullName, email, password, course.
+                // (No registrationNo field.)
+                const response = await fetch(`${API_URL}/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        fullName, 
+                        email, 
+                        password, 
+                        course
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Auto-login after registration: store token & user
+                    localStorage.setItem('vitap_token', data.token);
+                    localStorage.setItem('vitap_current_user', JSON.stringify(data.user));
+                    showAuthMsg('Registration successful! Redirecting to dashboard...', true);
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1500);
+                } else {
+                    const msg = data.message || data.errors?.[0]?.msg || 'Registration failed. Please check your details.';
+                    showAuthMsg(msg, false);
+                    registerBtn.disabled = false;
+                    registerBtn.textContent = 'Create Account';
+                }
+            } catch (error) {
+                console.error('Registration error:', error);
+                showAuthMsg('Cannot connect to server. Make sure backend is running on port 5001.', false);
+                registerBtn.disabled = false;
+                registerBtn.textContent = 'Create Account';
+            }
+        }
+
+        // Optional: Prefill demo credentials for testing (purely for convenience, no registration number)
+        // (Only for development; remove if not needed)
+        // Add a small helper to fill test data if backend has seeded user: student@vitap.ac.in / password123
+        // This does not interfere with production logic.
+        window.addEventListener('DOMContentLoaded', () => {
+            // Just to provide a hint for test users (not auto-filling for security)
+            const loginEmail = document.getElementById('loginEmail');
+            if (loginEmail && !loginEmail.value) {
+                // Placeholder tip but no forced value
+                console.log('Login using email + password only (no registration number required)');
+            }
+        });
+    </script>
+</body>
+</html>

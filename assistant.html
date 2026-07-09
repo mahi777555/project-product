@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assistant | VIT-AP University</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-screen" class="screen">
+        <header class="topbar">
+            <div class="topbar-inner">
+                <a href="index.html" class="topbar-logo">VIT-AP</a>
+                <nav class="topbar-nav">
+                    <a href="index.html" class="topbar-link" data-page="index.html">Home</a>
+                    <a href="about.html" class="topbar-link" data-page="about.html">About</a>
+                    <a href="courses.html" class="topbar-link" data-page="courses.html">Academics</a>
+                    <a href="news.html" class="topbar-link" data-page="news.html">News</a>
+                    <a href="digital-paper.html" class="topbar-link" data-page="digital-paper.html">Digital Paper</a>
+                    <a href="calculator.html" class="topbar-link" data-page="calculator.html">Tools</a>
+                    <a href="assistant.html" class="topbar-link" data-page="assistant.html">Assistant</a>
+                </nav>
+                <div class="topbar-right">
+                    <a href="profile.html" class="btn-topbar-sm">My Profile</a>
+                    <div class="logout-btn" onclick="handleLogout()">Sign Out</div>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-hero page-hero-sm">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1 class="hero-headline">Campus <em>Assistant</em></h1>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container narrow">
+                <div class="chat-box">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="chat-msg bot-msg">
+                            <span>Welcome to the VIT-AP Campus Assistant. Ask me about courses, admissions, placements, hostels, fees, exams, sports, clubs, FFCS, or anything else about campus life.</span>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input
+                            type="text"
+                            id="chatInput"
+                            placeholder="Ask a question about VIT-AP..."
+                            onkeypress="if(event.key==='Enter'){event.preventDefault();Chat.send();}"
+                        >
+                        <button class="btn-cardinal" onclick="Chat.send()" style="margin:0; width:auto; padding:12px 28px;">Send</button>
+                    </div>
+                </div>
+                <div class="chat-suggestions">
+                    <p class="suggest-label">Try asking:</p>
+                    <button class="suggest-btn" onclick="askSuggestion('What courses are offered?')">What courses are offered?</button>
+                    <button class="suggest-btn" onclick="askSuggestion('Tell me about placements')">Tell me about placements</button>
+                    <button class="suggest-btn" onclick="askSuggestion('How does FFCS work?')">How does FFCS work?</button>
+                    <button class="suggest-btn" onclick="askSuggestion('What are the hostel facilities?')">Hostel facilities</button>
+                    <button class="suggest-btn" onclick="askSuggestion('What is the fee structure?')">Fee structure</button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <h4 class="footer-logo">VIT-AP</h4>
+                        <p>Inavolu, Beside Secretariat, Amaravati, Andhra Pradesh - 522237</p>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Quick Links</h5>
+                        <a href="index.html">Home</a>
+                        <a href="about.html">About</a>
+                        <a href="courses.html">Academics</a>
+                        <a href="news.html">News</a>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Student Tools</h5>
+                        <a href="calculator.html">Calculator</a>
+                        <a href="tax.html">Tax Calculator</a>
+                        <a href="digital-paper.html">Digital Paper</a>
+                        <a href="assistant.html">Assistant</a>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Contact</h5>
+                        <p>+91-863-2370999</p>
+                        <p>info@vitap.ac.in</p>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>2025 VIT-AP University. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+
+    <!-- helper JS only for this page -->
+    <script>
+        function askSuggestion(text) {
+            const input = document.getElementById("chatInput");
+            if (input) {
+                input.value = text;
+                Chat.send();
+            }
+        }
+    </script>
+</body>
+</html>

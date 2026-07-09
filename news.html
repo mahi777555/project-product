@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News | VIT-AP University</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-screen" class="screen">
+        <header class="topbar">
+            <div class="topbar-inner">
+                <a href="index.html" class="topbar-logo">VIT-AP</a>
+                <nav class="topbar-nav">
+                    <a href="index.html" class="topbar-link" data-page="index.html">Home</a>
+                    <a href="about.html" class="topbar-link" data-page="about.html">About</a>
+                    <a href="courses.html" class="topbar-link" data-page="courses.html">Academics</a>
+                    <a href="news.html" class="topbar-link" data-page="news.html">News</a>
+                    <a href="digital-paper.html" class="topbar-link" data-page="digital-paper.html">Digital Paper</a>
+                    <a href="calculator.html" class="topbar-link" data-page="calculator.html">Tools</a>
+                    <a href="assistant.html" class="topbar-link" data-page="assistant.html">Assistant</a>
+                </nav>
+                <div class="topbar-right">
+                    <a href="profile.html" class="btn-topbar-sm">My Profile</a>
+                    <div class="logout-btn" onclick="handleLogout()">Sign Out</div>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <p class="hero-label">Stay Informed</p>
+                <h1 class="hero-headline">Campus <em>News</em></h1>
+            </div>
+        </section>
+
+        <!-- FEATURED STORY -->
+        <section class="section">
+            <div class="container">
+                <div class="featured-story">
+                    <div class="featured-img">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80" alt="VTAPP">
+                    </div>
+                    <div class="featured-body">
+                        <span class="card-tag">Featured</span>
+                        <h2>VTAPP 2026 Registration Now Open</h2>
+                        <p>The biggest tech carnival of the year is here. Over 50 events across AI, cybersecurity, web development, and robotics. Teams from 100+ colleges are expected to participate. Register before January 31st to secure your spot.</p>
+                        <p class="news-date">January 10, 2025</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-sand">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-label">Latest Updates</p>
+                    <h2 class="section-title">Recent <em>Headlines</em></h2>
+                </div>
+                <div class="grid-3">
+                    <article class="stanford-card news-card">
+                        <div class="news-card-img">
+                            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80" alt="Placements">
+                        </div>
+                        <span class="card-tag">Placements</span>
+                        <h3>Record-Breaking Placement Season</h3>
+                        <p>Average package crosses 12 LPA with the highest offer reaching 45 LPA from a leading global tech firm.</p>
+                        <p class="news-date">January 5, 2025</p>
+                    </article>
+                    <article class="stanford-card news-card">
+                        <div class="news-card-img">
+                            <img src="https://images.unsplash.com/photo-1559223607-a43c990c692c?auto=format&fit=crop&w=800&q=80" alt="AI Lab">
+                        </div>
+                        <span class="card-tag">Research</span>
+                        <h3>New AI Research Lab Inaugurated</h3>
+                        <p>State-of-the-art facility with GPU clusters and robotics workbenches, open for all students and faculty.</p>
+                        <p class="news-date">December 28, 2024</p>
+                    </article>
+                    <article class="stanford-card news-card">
+                        <div class="news-card-img">
+                            <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=800&q=80" alt="Convocation">
+                        </div>
+                        <span class="card-tag">Events</span>
+                        <h3>5th Annual Convocation</h3>
+                        <p>Over 2,000 graduates received their degrees at the grand ceremony held at the university auditorium.</p>
+                        <p class="news-date">December 15, 2024</p>
+                    </article>
+                    <article class="stanford-card news-card">
+                        <div class="news-card-img">
+                            <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=800&q=80" alt="Hackathon">
+                        </div>
+                        <span class="card-tag">Hackathon</span>
+                        <h3>24-Hour Hackathon Winners Announced</h3>
+                        <p>Team CodeCrafters built an AI-powered crop disease detector and won the first prize of ₹2 lakhs.</p>
+                        <p class="news-date">December 10, 2024</p>
+                    </article>
+                    <article class="stanford-card news-card">
+                        <div class="news-card-img">
+                            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c476?auto=format&fit=crop&w=800&q=80" alt="Sports">
+                        </div>
+                        <span class="card-tag">Sports</span>
+                        <h3>Inter-University Football Champions</h3>
+                        <p>VIT-AP defeated defending champions in a thrilling penalty shootout to lift the trophy.</p>
+                        <p class="news-date">November 30, 2024</p>
+                    </article>
+                    <article class="stanford-card news-card">
+                        <div class="news-card-img">
+                            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80" alt="MOU">
+                        </div>
+                        <span class="card-tag">Partnership</span>
+                        <h3>MOU with Stanford University</h3>
+                        <p>A new collaboration for student exchange programs and joint research initiatives in quantum computing.</p>
+                        <p class="news-date">November 20, 2024</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col"><h4 class="footer-logo">VIT-AP</h4><p>Inavolu, Beside Secretariat, Amaravati, Andhra Pradesh - 522237</p></div>
+                    <div class="footer-col"><h5>Quick Links</h5><a href="index.html">Home</a><a href="about.html">About</a><a href="courses.html">Academics</a><a href="news.html">News</a></div>
+                    <div class="footer-col"><h5>Student Tools</h5><a href="calculator.html">Calculator</a><a href="tax.html">Tax Calculator</a><a href="digital-paper.html">Digital Paper</a><a href="assistant.html">Assistant</a></div>
+                    <div class="footer-col"><h5>Contact</h5><p>+91-863-2370999</p><p>info@vitap.ac.in</p></div>
+                </div>
+                <div class="footer-bottom"><p>2025 VIT-AP University. All rights reserved.</p></div>
+            </div>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

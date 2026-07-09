@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator | VIT-AP University</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-screen" class="screen">
+        <header class="topbar">
+            <div class="topbar-inner">
+                <a href="index.html" class="topbar-logo">VIT-AP</a>
+                <nav class="topbar-nav">
+                    <a href="index.html" class="topbar-link" data-page="index.html">Home</a>
+                    <a href="about.html" class="topbar-link" data-page="about.html">About</a>
+                    <a href="courses.html" class="topbar-link" data-page="courses.html">Academics</a>
+                    <a href="news.html" class="topbar-link" data-page="news.html">News</a>
+                    <a href="digital-paper.html" class="topbar-link" data-page="digital-paper.html">Digital Paper</a>
+                    <a href="calculator.html" class="topbar-link" data-page="calculator.html">Tools</a>
+                    <a href="assistant.html" class="topbar-link" data-page="assistant.html">Assistant</a>
+                </nav>
+                <div class="topbar-right">
+                    <a href="profile.html" class="btn-topbar-sm">My Profile</a>
+                    <div class="logout-btn" onclick="handleLogout()">Sign Out</div>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-hero page-hero-sm">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1 class="hero-headline">Student <em>Calculator</em></h1>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="tools-layout">
+                    <div class="tool-panel">
+                        <h3>Quick Calculator</h3>
+                        <div class="calc-box">
+                            <input type="text" id="calc-screen" value="0" disabled>
+                            <div class="calc-grid">
+                                <button class="btn-calc" onclick="Calc.clear()">C</button>
+                                <button class="btn-calc" onclick="Calc.press('/')">/</button>
+                                <button class="btn-calc" onclick="Calc.press('*')">&times;</button>
+                                <button class="btn-calc" onclick="Calc.press('-')">-</button>
+                                <button class="btn-calc" onclick="Calc.press('7')">7</button>
+                                <button class="btn-calc" onclick="Calc.press('8')">8</button>
+                                <button class="btn-calc" onclick="Calc.press('9')">9</button>
+                                <button class="btn-calc" onclick="Calc.press('+')">+</button>
+                                <button class="btn-calc" onclick="Calc.press('4')">4</button>
+                                <button class="btn-calc" onclick="Calc.press('5')">5</button>
+                                <button class="btn-calc" onclick="Calc.press('6')">6</button>
+                                <button class="btn-calc btn-calc-eq" onclick="Calc.calculate()">=</button>
+                                <button class="btn-calc" onclick="Calc.press('1')">1</button>
+                                <button class="btn-calc" onclick="Calc.press('2')">2</button>
+                                <button class="btn-calc" onclick="Calc.press('3')">3</button>
+                                <button class="btn-calc" onclick="Calc.press('0')">0</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tool-links">
+                        <h3>Other Tools</h3>
+                        <a href="tax.html" class="tool-link-card">
+                            <span class="tool-link-title">Income Tax Calculator</span>
+                            <span class="tool-link-desc">Calculate your tax under the new regime</span>
+                        </a>
+                        <a href="assistant.html" class="tool-link-card">
+                            <span class="tool-link-title">Campus Assistant</span>
+                            <span class="tool-link-desc">Ask anything about VIT-AP</span>
+                        </a>
+                        <a href="digital-paper.html" class="tool-link-card">
+                            <span class="tool-link-title">Digital Paper</span>
+                            <span class="tool-link-desc">Read the campus newspaper</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <h4 class="footer-logo">VIT-AP</h4>
+                        <p>Inavolu, Beside Secretariat, Amaravati, Andhra Pradesh - 522237</p>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Quick Links</h5>
+                        <a href="index.html">Home</a>
+                        <a href="about.html">About</a>
+                        <a href="courses.html">Academics</a>
+                        <a href="news.html">News</a>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Student Tools</h5>
+                        <a href="calculator.html">Calculator</a>
+                        <a href="tax.html">Tax Calculator</a>
+                        <a href="digital-paper.html">Digital Paper</a>
+                        <a href="assistant.html">Assistant</a>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Contact</h5>
+                        <p>+91-863-2370999</p>
+                        <p>info@vitap.ac.in</p>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>2025 VIT-AP University. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Make sure this script is your full, working script.js -->
+    <script src="script.js"></script>
+
+    <script>
+        // OPTIONAL: bind Calc.backspace if you want a DEL key too
+        document.addEventListener('DOMContentLoaded', function () {
+            const screen = document.getElementById('calc-screen');
+            if (screen) {
+                document.addEventListener('keydown', function (e) {
+                    const key = e.key;
+                    if (/^[0-9.]$/.test(key)) { Calc.press(key); e.preventDefault(); }
+                    else if (key === '+') { Calc.press('+'); e.preventDefault(); }
+                    else if (key === '-') { Calc.press('-'); e.preventDefault(); }
+                    else if (key === '*') { Calc.press('*'); e.preventDefault(); }
+                    else if (key === '/') { Calc.press('/'); e.preventDefault(); }
+                    else if (key === 'Enter' || key === '=') { Calc.calculate(); e.preventDefault(); }
+                    else if (key === 'Backspace') { Calc.backspace(); e.preventDefault(); }
+                    else if (key === 'Escape' || key === 'Delete') { Calc.clear(); e.preventDefault(); }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
