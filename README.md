@@ -64,8 +64,8 @@ Add screenshots of:
 ## 👩‍💻 Author
 **Himabindu Lanka**
 
-- GitHub: https://github.com/yourusername
-- LinkedIn: https://linkedin.com/in/yourprofile
+- GitHub: https://github.com/mahi777555
+- LinkedIn: https://www.linkedin.com/in/himabindu-lanka-3825283bb/
 
 ## 📄 License
 This project is created for educational purposes.
